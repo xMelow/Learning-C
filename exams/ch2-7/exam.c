@@ -239,7 +239,7 @@ void transpose3(int m[3][3])
 {
     for (int row = 0; row < 2; row++)
     {
-        for (int col = 1; col < 2; col++)
+        for (int col = 1; col < 3; col++)
         {
             int temp = m[row][col];
             m[row][col] = m[col][row];
@@ -275,9 +275,12 @@ char ttt_winner(char board[3][3])
 /* 3.1  Return the length of s (not counting the '\0').                      */
 int my_strlen(char *s)
 {
-    // TODO
-    (void)s;
-    return -999;
+    int count = 0;
+    for (int i = 0; i < *s; i++)
+    {
+        count += 1;
+    }
+    return count;
 }
 
 /* 3.2  Copy src into dest, INCLUDING the '\0'. dest is big enough.          */
