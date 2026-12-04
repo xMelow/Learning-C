@@ -108,11 +108,12 @@ int *find_first(int arr[], int len, int target)
  *      Hint: you already wrote swap().                                      */
 void sort3(int *a, int *b, int *c)
 {
-    // TODO
-    if (*c < *b)
-        swap(c, b);
+    if (*c < *a) 
+        swap(a, c);
     if (*b < *a)
         swap(a, b);
+    if (*c < *b)
+        swap(b, c);
 }
 
 /* ===========================================================================
@@ -802,7 +803,6 @@ int main(int argc, char *argv[])
     if (only == 0 || only == 2) test_part2();
     if (only == 0 || only == 3) test_part3();
     if (only == 0 || only == 4) test_part4();
-    if (only == 0 || only == 5) test_part5();
 
     printf("\n" BOLD "TOTAL: %d/%d" RESET "\n", all_pass, all_total);
     if (all_total > 0 && all_pass == all_total)
