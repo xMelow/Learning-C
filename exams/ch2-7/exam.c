@@ -124,50 +124,91 @@ void sort3(int *a, int *b, int *c)
 /* 2.1  Return the sum of all elements. Empty array (len 0) -> 0.            */
 int array_sum(int arr[], int len)
 {
-    // TODO
-    (void)arr; (void)len;
-    return -999;
+    int result = 0;
+
+    for (int i = 0; i < len; i++)
+    {
+        result += arr[i];
+    }
+
+    return result;
 }
 
 /* 2.2  Return the average as a double (len >= 1).
  *      {1, 2, 3, 4} -> 2.5   (careful: int / int gives an int!)             */
 double array_average(int arr[], int len)
 {
-    // TODO
-    (void)arr; (void)len;
-    return -999.0;
+    double result = 0;
+
+    for (int i = 0; i < len; i++)
+    {
+        result += arr[i];
+    }
+    
+    return result / len;
 }
 
 /* 2.3  Return how many times value appears in arr.                          */
 int count_occurrences(int arr[], int len, int value)
 {
-    // TODO
-    (void)arr; (void)len; (void)value;
-    return -999;
+    int result = 0;
+
+    for (int i = 0; i < len; i++)
+    {
+        if (arr[i] == value)
+            result += 1;
+    }
+
+    return result;
 }
 
 /* 2.4  Reverse the array IN PLACE (no second array).
  *      {1, 2, 3, 4, 5} -> {5, 4, 3, 2, 1}                                   */
 void reverse_array(int arr[], int len)
 {
-    // TODO
-    (void)arr; (void)len;
+    int size = len - 1;
+
+    for (int i = 0; i < len / 2; i++)
+    {
+        int temp = arr[i];
+        arr[i] = arr[size];
+        arr[size] = temp;
+        size -= 1;
+    }
 }
 
 /* 2.5  Sort ascending using bubble sort, in place.                          */
 void bubble_sort(int arr[], int len)
 {
-    // TODO
-    (void)arr; (void)len;
+    for (int j = 0; j < len; j++)
+    {
+        for (int i = 0; i < len - 1; i++)
+        {
+            if (arr[i + 1] < arr[i]) {
+                int temp = arr[i];
+                arr[i] = arr[i+1];
+                arr[i+1] = temp;
+            }
+        }
+    }
 }
 
 /* 2.6  Return 1 if arr is sorted ascending (equal neighbours are fine),
  *      0 otherwise. Arrays of length 0 or 1 count as sorted.               */
 int is_sorted(int arr[], int len)
 {
-    // TODO
-    (void)arr; (void)len;
-    return -999;
+    int sorted = 1;
+
+    if (len <= 1)
+        return sorted;
+
+    for (int i = 0; i < len - 1; i++)
+    {
+        if (arr[i + 1] < arr[i])
+            sorted = 0;
+    }
+
+    return sorted;
 }
 
 /* 2.7  Return the largest value that is strictly SMALLER than the maximum.
@@ -175,9 +216,19 @@ int is_sorted(int arr[], int len)
  *      {5, 1, 5, 3} -> 3   (not 5!)                                         */
 int second_largest(int arr[], int len)
 {
-    // TODO
-    (void)arr; (void)len;
-    return -999;
+    int secondLargest, high, low = 0;
+
+    for (int i = 0; i < len; i++)
+    {
+        if (arr[i] < low)
+            low = arr[i];
+        if (arr[i] > high)
+            high = arr[i];
+        if (arr[i] > low && arr[i] < high)
+            secondLargest = arr[i];
+    }
+
+    return secondLargest;
 }
 
 /* 2.8  Transpose the 3x3 matrix IN PLACE (rows become columns).
@@ -186,8 +237,15 @@ int second_largest(int arr[], int len)
  *      7 8 9        3 6 9                                                    */
 void transpose3(int m[3][3])
 {
-    // TODO
-    (void)m;
+    for (int row = 0; row < 2; row++)
+    {
+        for (int col = 1; col < 2; col++)
+        {
+            int temp = m[row][col];
+            m[row][col] = m[col][row];
+            m[col][row] = temp;
+        }
+    }
 }
 
 /* 2.9  Matrix multiplication: result = a x b (all 3x3).
@@ -323,7 +381,7 @@ void int_to_string(int n, char *buf)
  *   *p = *p + 3;
  *   x = x * 2;
  *   What is *p ?                                                            */
-int q1 = -999;
+int q1 = 16;
 
 /* Q2
  *   void f(int *n) { *n = *n * 10; }
@@ -332,7 +390,7 @@ int q1 = -999;
  *   f(&y);
  *   f(&y);
  *   What is y ?                                                             */
-int q2 = -999;
+int q2 = 400;
 
 /* Q3
  *   void g(int n) { n = 100; }
@@ -340,39 +398,39 @@ int q2 = -999;
  *   int z = 7;
  *   g(z);
  *   What is z ?                                                             */
-int q3 = -999;
+int q3 = 7;
 
 /* Q4
  *   char s[] = "hello";
  *   What is sizeof s ?                                                      */
-int q4 = -999;
+int q4 = 6;
 
 /* Q5
  *   char s[10] = "hi";
  *   What is sizeof s ?                                                      */
-int q5 = -999;
+int q5 = 10;
 
 /* Q6
  *   int r = 7 / 2 * 2;
  *   What is r ?                                                             */
-int q6 = -999;
+int q6 = 6;
 
 /* Q7
  *   int m = -7 % 3;
  *   What is m ?                                                             */
-int q7 = -999;
+int q7 = -1;
 
 /* Q8
  *   int count = 0;
  *   for (int i = 0; i < 10; i += 3)
  *       count++;
  *   What is count ?                                                         */
-int q8 = -999;
+int q8 = 4;
 
 /* Q9
  *   int m[2][3] = {{1, 2, 3}, {4, 5, 6}};
  *   What is m[1][0] + m[0][2] ?                                             */
-int q9 = -999;
+int q9 = 7;
 
 /* Q10
  *   int a = 1, b = 2;
@@ -381,7 +439,7 @@ int q9 = -999;
  *   p = q;
  *   *p = 50;
  *   What is a ?                                                             */
-int q10 = -999;
+int q10 = 1;
 
 
 /* ###########################################################################
