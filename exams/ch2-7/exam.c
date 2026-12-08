@@ -96,10 +96,8 @@ void clamp(int *value, int low, int high)
 int *find_first(int arr[], int len, int target)
 {
     for (int i = 0; i < len; i++)
-    {
         if (arr[i] == target)
             return &arr[i];
-    }
 
     return NULL;
 }
@@ -127,10 +125,8 @@ int array_sum(int arr[], int len)
     int result = 0;
 
     for (int i = 0; i < len; i++)
-    {
         result += arr[i];
-    }
-
+    
     return result;
 }
 
@@ -141,10 +137,8 @@ double array_average(int arr[], int len)
     double result = 0;
 
     for (int i = 0; i < len; i++)
-    {
         result += arr[i];
-    }
-    
+
     return result / len;
 }
 
@@ -154,10 +148,8 @@ int count_occurrences(int arr[], int len, int value)
     int result = 0;
 
     for (int i = 0; i < len; i++)
-    {
         if (arr[i] == value)
-            result += 1;
-    }
+            result++;
 
     return result;
 }
@@ -276,18 +268,24 @@ char ttt_winner(char board[3][3])
 int my_strlen(char *s)
 {
     int count = 0;
-    for (int i = 0; i < *s; i++)
-    {
-        count += 1;
-    }
+    
+    while (s[count] != '\0')
+        count++;
+
     return count;
 }
 
 /* 3.2  Copy src into dest, INCLUDING the '\0'. dest is big enough.          */
 void my_strcpy(char *dest, char *src)
 {
-    // TODO
-    (void)dest; (void)src;
+    int stringLength = my_strlen(src);
+    
+    for (int i = 0; i < stringLength; i++)
+    {
+        dest[i] = src[i];
+    }
+
+    dest[stringLength] = '\0';
 }
 
 /* 3.3  Compare two strings alphabetically (by char value):
@@ -295,33 +293,74 @@ void my_strcpy(char *dest, char *src)
  *      "apple" vs "banana" -> negative     "abc" vs "ab" -> positive        */
 int my_strcmp(char *a, char *b)
 {
-    // TODO
-    (void)a; (void)b;
-    return -999;
+    int aLength = my_strlen(a);
+    int bLength = my_strlen(b);
+    int length;
+
+    if (a < b)
+        length = bLength;
+    else 
+        length = aLength;
+
+    for (int i = 0; i < length; i++)
+    {
+        if (a[i] < b[i])
+            return -1;
+        else if (b[i] < a[i])
+            return 1;
+    }
+    return 0;
 }
 
 /* 3.4  Reverse s IN PLACE. "hello" -> "olleh"                                */
 void reverse_string(char *s)
 {
-    // TODO
-    (void)s;
+    int len = my_strlen(s);
+    int j = len - 1;
+
+    for (int i = 0; i < len / 2; i++)
+    {
+        char temp = s[j];
+        s[j] = s[i];
+        s[i] = temp; 
+        j--;
+    }
+
+    s[len] = '\0';    
 }
 
 /* 3.5  Return 1 if s reads the same backwards (case-sensitive), else 0.
  *      "racecar" -> 1   "ab" -> 0   "" -> 1                                 */
 int is_palindrome(char *s)
 {
-    // TODO
-    (void)s;
-    return -999;
+    int len = my_strlen(s);
+    int j = len - 1;
+    int result = 1;
+
+    for (int i = 0; i < len / 2; i++)
+    {
+        if (s[i] != s[j])
+            result = 0;
+
+        j--;
+    }
+
+   return result;
 }
 
 /* 3.6  Return how many times c appears in s.                                */
 int count_char(char *s, char c)
 {
-    // TODO
-    (void)s; (void)c;
-    return -999;
+    int len = my_strlen(s);
+    int result = 0;
+
+    for (int i = 0; i < len; i++)
+    {
+        if (s[i] == c)
+            result++;
+    }
+
+   return result;
 }
 
 /* 3.7  Convert lowercase letters a-z to uppercase IN PLACE. Leave
@@ -331,6 +370,12 @@ void to_upper(char *s)
 {
     // TODO
     (void)s;
+    int len = my_strlen(s);
+
+    for (int i = 0; i < len; i++)
+    {
+        
+    }
 }
 
 /* 3.8  Count the words in s. Words are separated by one or more spaces,
@@ -339,6 +384,9 @@ void to_upper(char *s)
 int count_words(char *s)
 {
     // TODO
+
+    // if this charcter is space and the next is a character 
+    // word++;
     (void)s;
     return -999;
 }
